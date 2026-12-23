@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly News Roundup: Africa Youth Employment &amp; Macrotrends — Monday 21 December 2026</title>
+<style>
+/* Reset: remove browser default margin/padding; use border-box sizing */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Design tokens — change these to restyle the whole report */
+:root {
+  --paper:      #f5f2eb;   /* warm cream background — aged newsprint feel */
+  --ink:        #1a1a18;   /* near-black body text */
+  --ink-2:      #3d3d38;   /* slightly lighter for excerpts */
+  --ink-3:      #7a7a72;   /* grey for captions and metadata */
+  --rule:       #ccc9be;   /* warm grey for light borders */
+  --rule-heavy: #1a1a18;   /* near-black for masthead double-rule */
+  --accent:     #1c3d5c;   /* deep ink-blue for headings and links */
+  --serif:      "Georgia", "Times New Roman", serif;
+  --sans:       "Helvetica Neue", "Arial", sans-serif;
+  --sidebar-w:  180px;     /* width of the left navigation sidebar */
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }   /* smooth anchor scrolling */
+body { font-family: var(--serif); background: var(--paper); color: var(--ink); line-height: 1.7; }
+
+/* Masthead — newspaper broadsheet header style */
+.masthead {
+  border-bottom: 3px double var(--rule-heavy);   /* double rule like a broadsheet newspaper */
+  padding: 36px 24px 20px;
+  text-align: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.masthead-eyebrow {                             /* small uppercase label above the title */
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 10px;
+}
+.masthead h1 {
+  font-family: var(--serif);
+  font-size: clamp(26px, 4vw, 46px);   /* responsive — large on desktop, readable on mobile */
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.masthead-dateline {                            /* date line with thin rules above and below */
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 7px 0;
+  margin-top: 14px;
+}
+
+/* Page body layout: sidebar on left, content on right */
+.page-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;                /* side-by-side on desktop */
+  align-items: flex-start;
+  padding: 0 0 80px;
+}
+
+/* Left sidebar navigation */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;               /* sidebar never shrinks — content column takes remaining space */
+  border-right: 1px solid var(--rule);
+  position: sticky;             /* sidebar stays visible while content scrolls */
+  top: 0;
+  max-height: 100vh;            /* never taller than the viewport */
+  overflow-y: auto;             /* scrollable if the country list exceeds the viewport height */
+  padding: 28px 0;
+}
+.sidebar-inner { padding: 0 16px; }
+.nav-section-label {            /* section heading inside sidebar e.g. "Countries of Presence" */
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 5px;
+  margin: 20px 0 8px;
+}
+.nav-section-label:first-child { margin-top: 0; }   /* no top margin for first label */
+.nav-link {                     /* individual country/region link in sidebar */
+  display: block;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 3px 0;
+  line-height: 1.4;
+}
+.nav-link:hover { text-decoration: underline; }
+
+/* Main content area */
+.content {
+  flex: 1;          /* takes all remaining horizontal space after sidebar */
+  min-width: 0;     /* prevents flex overflow on narrow screens */
+  padding: 28px 32px;
+}
+
+/* Geographic section — one per grouping (Presence, WAEMU, Regional) */
+.geo-section { margin-bottom: 60px; }
+.section-rule {                 /* ruled divider with section label centred in it */
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+  margin-top: 52px;
+}
+.geo-section:first-child .section-rule { margin-top: 0; }   /* no top margin for first section */
+.section-rule::before {         /* short thick bar to the left of the label */
+  content: '';
+  flex: 0 0 32px;
+  height: 3px;
+  background: var(--rule-heavy);
+}
+.section-rule::after {          /* long thin rule to the right of the label */
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+.section-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;           /* label never wraps onto two lines */
+}
+
+/* Entity block — one per country or region */
+.entity-block { margin-bottom: 44px; }
+.entity-hed {                   /* country/region heading with underline rule */
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+
+/* Article card — plain ruled separator, no border-box or background */
+.card {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);   /* simple rule between articles */
+}
+.card:last-child {              /* no rule or padding after the last card */
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.card-hed {                     /* article headline */
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 5px;
+}
+.card-hed a {                   /* headline link — dark ink, underlines on hover */
+  color: var(--ink);
+  text-decoration: none;
+}
+.card-hed a:hover { color: var(--accent); text-decoration: underline; }
+.card-meta {                    /* source · date line */
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+.excerpt {                      /* verbatim article text */
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.excerpt p { margin-bottom: 8px; }
+.excerpt p:last-child { margin: 0; }
+.read-link {                    /* 'Read article' hyperlink shown when no text is available */
+  font-family: var(--sans);
+  font-size: 12px;
+  margin-top: 6px;
+}
+.read-link a { color: var(--accent); text-decoration: underline; }
+
+/* Tag badges — outlined text labels, no filled backgrounds, no emoji */
+.tags { margin-bottom: 8px; }
+.tag {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid currentColor;   /* border colour set inline via style attribute */
+  border-radius: 2px;
+  margin-right: 5px;
+  line-height: 1.6;
+}
+
+/* Footer */
+.footer {
+  border-top: 3px double var(--rule);   /* double rule mirrors the masthead */
+  padding: 32px 24px;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--ink-3);
+  line-height: 1.8;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.footer strong { color: var(--ink-2); }
+
+/* Mobile: collapse sidebar to a horizontal list at the top */
+@media (max-width: 700px) {
+  .page-wrap { flex-direction: column; }   /* stack sidebar above content */
+  .sidebar {
+    width: 100%;
+    position: static;             /* no longer sticky on mobile */
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 0;
+    overflow-y: visible;
+  }
+  .sidebar-inner {               /* lay links out horizontally on mobile */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 0 16px;
+  }
+  .nav-section-label { width: 100%; margin: 10px 0 4px; }   /* full-width labels on mobile */
+  .content { padding: 20px 16px; }
+}
+
+.empty { font-family: var(--sans); font-size: 13px; color: var(--ink-3); font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- Newspaper-style masthead with title, kicker, and dateline -->
+<header class="masthead">
+  <p class="masthead-eyebrow">Weekly News Roundup</p>
+  <h1>Africa Youth Employment<br>&amp; Macrotrends</h1>
+  <p class="masthead-dateline">Monday 21 December 2026</p>
+</header>
+
+<!-- Page body: sticky sidebar on left, scrolling content on right -->
+<div class="page-wrap">
+
+  <!-- Left sidebar: full index of all countries and regions with anchor links -->
+  <nav class="sidebar">
+<div class="sidebar-inner">
+<p class="nav-section-label">Countries of Presence</p>
+<a class="nav-link" href="#Ethiopia">Ethiopia</a>
+<a class="nav-link" href="#Ghana">Ghana</a>
+<a class="nav-link" href="#Kenya">Kenya</a>
+<a class="nav-link" href="#Nigeria">Nigeria</a>
+<a class="nav-link" href="#Rwanda">Rwanda</a>
+<a class="nav-link" href="#Senegal">Senegal</a>
+<a class="nav-link" href="#Uganda">Uganda</a>
+<p class="nav-section-label">WAEMU</p>
+<a class="nav-link" href="#Benin">Benin</a>
+<a class="nav-link" href="#Burkina_Faso">Burkina Faso</a>
+<a class="nav-link" href="#Côte_d_Ivoire">Côte d'Ivoire</a>
+<a class="nav-link" href="#Guinea_Bissau">Guinea-Bissau</a>
+<a class="nav-link" href="#Mali">Mali</a>
+<a class="nav-link" href="#Niger">Niger</a>
+<a class="nav-link" href="#Togo">Togo</a>
+<p class="nav-section-label">Regional</p>
+<a class="nav-link" href="#WAEMU">WAEMU</a>
+<a class="nav-link" href="#Africa">Africa</a>
+</div>
+</nav>
+
+
+  <!-- Main content: Countries of Presence → WAEMU → Regional in one continuous scroll -->
+  <main class="content">
+    <section class="geo-section" id="presence">
+<div class="section-rule"><span class="section-label">Countries of Presence</span></div>
+<div class="entity-block" id="Ethiopia">
+<h3 class="entity-hed">Ethiopia</h3>
+<div class="pillar-block">
+<div class="pillar-label">Jobs &amp; Employment</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.ifc.org/en/stories/2026/when-trade-and-supply-chain-finance-flow-jobs-follow" target="_blank" rel="noopener">When Trade and Supply Chain Finance Flow, Jobs Follow</a></h4>
+<p class="card-meta">International Finance Corporation (IFC) · 14 Dec 2026</p>
+<div class="excerpt"><p>Scaling this model takes more private capital than IFC can supply alone. Many investors and insurers want to back emerging markets but lack an easy way in, so IFC has built one. Earlier this year, it launched its inaugural Trade Finance Synthetic Securitization - a financial product in which investors take on part of the risk on a pool of deals, without buying the deals themselves. The $500 million pool comes from IFC's Global Trade Finance Program, and more than half of it was originated in low-income, fragile, or conflict-affected countries. The deals stay on IFC's books, but most of the risk moves to private partners: for every dollar of risk IFC keeps, those investors take on up to $19. By passing most of the risk to private partners, IFC frees up room on its balance sheet, which it can then put straight back to work supporting new trade deals in the markets that need them most. This is IFC's originate-to-distribute model applied to trade finance, and it complements the securitizations completed under IFC's Emerging Market Securitization Program.</p><p>Scaling trade and supply chain finance will require the full weight of the World Bank Group acting in concert. While IFC works with buyers and commercial banks in the private sector, MIGA extends guarantee capacity to state-owned banks, IDA provides first-loss support to help open frontier markets, and the World Bank drives policy reform.</p><p>&quot;Our ability to mobilize private capital at scale depends on bringing together every partner and leveraging every tool in the World Bank Group's toolbox,&quot; says Nathalie Louat , IFC's Global Director for Trade and Supply Chain Finance. &quot;Each institution does what it does best and together we close gaps that no single institution could bridge alone, in service of the businesses, farmers, and entrepreneurs who create jobs and drive growth.&quot;</p></div>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Digital Economy</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://techafricanews.com/2026/12/17/safaricom-ethiopia-wingu-africa-expand-local-cloud-services/" target="_blank" rel="noopener">Safaricom Ethiopia and Wingu Africa Partner to Expand Local Cloud Services</a></h4>
+<p class="card-meta">TechAfrica News · 17 Dec 2026</p>
+<p class="read-link"><a href="https://techafricanews.com/2026/12/17/safaricom-ethiopia-wingu-africa-expand-local-cloud-services/" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Governance</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxQQ21GTklCOGlzUy0waU0wN0FibkdZOGVtei1qLXU0aEtiSXhXUW0zazZNNmF5Tl9RVnI1X0dyUnd6TFg5bDZmM3BtUmRnN2Zva1U4VzQ5VjZjQUxnZWZVaFp4UFdVajhtOEJDWFJPOE1zeDY1MmJBcV8tbjEtMWkzWDFMRHhQTldveUQ3bDNfWmFxZ2xZa3FNYzF2aFk4aWg5MWlmTldOUlRYdDZWSUR3WnZEaWgxMVdWbV9TRU9sNGJFRmdnQkxid0FyakpzTXp6aHc4WlM1UzJhSDZEb0Nr?oc=5" target="_blank" rel="noopener">#Video_News :- #TPLF rejects #Ethiopia’s constitutional revision, urges #AU to reconsider endorsement 
+
+watch</a></h4>
+<p class="card-meta">Facebook · 17 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxQQ21GTklCOGlzUy0waU0wN0FibkdZOGVtei1qLXU0aEtiSXhXUW0zazZNNmF5Tl9RVnI1X0dyUnd6TFg5bDZmM3BtUmRnN2Zva1U4VzQ5VjZjQUxnZWZVaFp4UFdVajhtOEJDWFJPOE1zeDY1MmJBcV8tbjEtMWkzWDFMRHhQTldveUQ3bDNfWmFxZ2xZa3FNYzF2aFk4aWg5MWlmTldOUlRYdDZWSUR3WnZEaWgxMVdWbV9TRU9sNGJFRmdnQkxid0FyakpzTXp6aHc4WlM1UzJhSDZEb0Nr?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+</div>
+<div class="entity-block" id="Ghana">
+<h3 class="entity-hed">Ghana</h3>
+<div class="pillar-block">
+<div class="pillar-label">Jobs &amp; Employment</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.theafricareport.com/440016/why-is-ghana-exporting-nurses-to-the-caribbean-when-its-hospitals-desperately-need-them/" target="_blank" rel="noopener">Why is Ghana exporting nurses to the Caribbean when its hospitals desperately need them?</a></h4>
+<p class="card-meta">The Africa Report · 18 Dec 2026</p>
+<div class="excerpt"><p>Two years after completing her nursing training, Felicia Obiriwaa is still waiting for her first posting. At 35, she fears she is losing her clinical skills, while the country faces a health crisis .</p><p>“Until that happens, we keep hoping, but for how long can I wait? I am just wasting my life and practically forgetting all that I have learned,” she says, referring to the financial clearance required from Ghana’s Ministry of Finance for public-sector employment.</p></div>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Macroeconomy</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxQRzA5LXBLSFZCNk51MTRyRzZqaTJOZ2xROGlCR2poV2UwTTNfYkZFSkhxNWMzb1N1QUJLaXFSa0I2TmNOT1pKUEFzVlk2REJ3R01RbDhJNFd2anpYWEJRXzQyZUlPY3RqWUZPbmU3MHp0Wmo0bHY5WXg2cVNWXzktLWxKenQ3Y2xNQnVORndFd1ZvLVlPaVl6U2I3V191WkZROUh4ZzM4ZUhuMWZxM0tEdTJJVVJkSi1ZS0p1THJGUXNJbWFmYUxOTWZkeWc?oc=5" target="_blank" rel="noopener">From 3.2% to 5.5%: How Ghana's inflation changed in the first 11 months of 2026</a></h4>
+<p class="card-meta">GhanaWeb · 16 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxQRzA5LXBLSFZCNk51MTRyRzZqaTJOZ2xROGlCR2poV2UwTTNfYkZFSkhxNWMzb1N1QUJLaXFSa0I2TmNOT1pKUEFzVlk2REJ3R01RbDhJNFd2anpYWEJRXzQyZUlPY3RqWUZPbmU3MHp0Wmo0bHY5WXg2cVNWXzktLWxKenQ3Y2xNQnVORndFd1ZvLVlPaVl6U2I3V191WkZROUh4ZzM4ZUhuMWZxM0tEdTJJVVJkSi1ZS0p1THJGUXNJbWFmYUxOTWZkeWc?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Governance</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5DSW9ORlZJTXc4QTkyQ3ZxRjl4bnEzZjhURUtHOWkxOEVTb3IzajhSREIzajQxWDNiNHVCYmJ1dXhHTUFybWNnVnlBVlZzb2MxZ1VJNEZQU1JKckZlT1HSAWNBVV95cUxNVXNnY1p3OG9sQUhmU2M3ZEFiUVhzYmwtU2tkdndjOTFXS3ZtWE9Kb1NKZlU1eFJwN2RUMG9YYkduMDhMY2xYU1BIR2QyTGJqMjJVclhjaEd0WlVodGcweWJoU0E?oc=5" target="_blank" rel="noopener">Ecowas National Biometric Identity card: All you need to know as Nigeria, Ghana and oda member countries adopt card</a></h4>
+<p class="card-meta">BBC · 17 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5DSW9ORlZJTXc4QTkyQ3ZxRjl4bnEzZjhURUtHOWkxOEVTb3IzajhSREIzajQxWDNiNHVCYmJ1dXhHTUFybWNnVnlBVlZzb2MxZ1VJNEZQU1JKckZlT1HSAWNBVV95cUxNVXNnY1p3OG9sQUhmU2M3ZEFiUVhzYmwtU2tkdndjOTFXS3ZtWE9Kb1NKZlU1eFJwN2RUMG9YYkduMDhMY2xYU1BIR2QyTGJqMjJVclhjaEd0WlVodGcweWJoU0E?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+</div>
+<div class="entity-block" id="Kenya">
+<h3 class="entity-hed">Kenya</h3>
+<div class="pillar-block">
+<div class="pillar-label">Digital Economy</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMi3ANBVV95cUxOaFpMN1RLWEs5ejA1ZlJxZnJTZXhIdVpiTXd4X3d2emw5ZTRmclhBX3p1UmFFaUE2ODZjUXJuZVVjSWxpMFVNbHFReDRFLWhsMWxYVHlVR0JuVGZ2TGtCNTZtaTZsN25zQ2cxalpCMDVxRWxIMWlaZFRVNnhnTXJaWGNDb3BIR09JQXVQejhYNFFhdkFLRWhVb2YyZVZiYmIzTXJMOUcxV1otWHhJQlpYZ0RIMlpHRTlWbjJUdkNRUkFQb0o0MUFFeEZKTThnOXRXcE1LZURHNEYyMVFGRHl5cjMyaEwtb2lDX0t2bVZDdXpfenF5bmZ0XzNDUzJ3MEpJemJla1d3TE1vdGpuR1loQ1FTNVpzMEVuWUdHRHl1bjFoRmVKcFJyMTdQei1zWERFSnM0cUJoWVJ4SzdoRnJ0Nks3MVVJMzRtMDBBdzI3b3VpN2VsZzFvbGphNTB0Q05iODZQT3A1ZXRIMEktZjFBc3VJazZkeVZ6cnpJRVo3NU9TdzhiVFhQZ01LU2ZsZlBJX25iZXdUVTFWVE5xLXhEYkpZRXh4ZWpqbEtoWlhrcmlqTVpKNENEclhOdWpPNUttSUpXamxHeXNCRnlxWGxEOFNVTTJOaURjZWRaUg?oc=5" target="_blank" rel="noopener">𝐆𝐨𝐨𝐠𝐥𝐞 𝐥𝐚𝐮𝐧𝐜𝐡𝐞𝐬 𝐆𝐞𝐦𝐢𝐧𝐢 𝐀𝐈 𝐦𝐨𝐝𝐞𝐥 𝐭𝐡𝐚𝐭 𝐜𝐚𝐧 𝐰𝐚𝐭𝐜𝐡, 𝐥𝐢𝐬𝐭𝐞𝐧 𝐚𝐧𝐝 𝐬𝐩𝐞𝐚𝐤 𝐬𝐢𝐦𝐮𝐥𝐭𝐚𝐧𝐞𝐨𝐮𝐬𝐥𝐲 Google has launched Gemini Live Duplex 1, its first artificial intelligence model capable of processing live video and listening to users while</a></h4>
+<p class="card-meta">LinkedIn · 17 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMi3ANBVV95cUxOaFpMN1RLWEs5ejA1ZlJxZnJTZXhIdVpiTXd4X3d2emw5ZTRmclhBX3p1UmFFaUE2ODZjUXJuZVVjSWxpMFVNbHFReDRFLWhsMWxYVHlVR0JuVGZ2TGtCNTZtaTZsN25zQ2cxalpCMDVxRWxIMWlaZFRVNnhnTXJaWGNDb3BIR09JQXVQejhYNFFhdkFLRWhVb2YyZVZiYmIzTXJMOUcxV1otWHhJQlpYZ0RIMlpHRTlWbjJUdkNRUkFQb0o0MUFFeEZKTThnOXRXcE1LZURHNEYyMVFGRHl5cjMyaEwtb2lDX0t2bVZDdXpfenF5bmZ0XzNDUzJ3MEpJemJla1d3TE1vdGpuR1loQ1FTNVpzMEVuWUdHRHl1bjFoRmVKcFJyMTdQei1zWERFSnM0cUJoWVJ4SzdoRnJ0Nks3MVVJMzRtMDBBdzI3b3VpN2VsZzFvbGphNTB0Q05iODZQT3A1ZXRIMEktZjFBc3VJazZkeVZ6cnpJRVo3NU9TdzhiVFhQZ01LU2ZsZlBJX25iZXdUVTFWVE5xLXhEYkpZRXh4ZWpqbEtoWlhrcmlqTVpKNENEclhOdWpPNUttSUpXamxHeXNCRnlxWGxEOFNVTTJOaURjZWRaUg?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.tehrantimes.com/news/533336/Iran-Kenya-agree-to-set-up-joint-committee-to-boost-ties-in" target="_blank" rel="noopener">Iran, Kenya agree to set up joint committee to boost ties in ICT</a></h4>
+<p class="card-meta">Tehran Times · 20 Dec 2026</p>
+<div class="excerpt"><p>TEHRAN – The head of Iran’s Information Technology Organization, Mohammad-Mohsen Sadr, and his Kenyan counterpart, Stephen Isaboke, have agreed to establish a joint committee to strengthen bilateral relations and expand cooperation in the information and communications technology (ICT) sector, particularly in smart governance and e-government.</p><p>The two officials met on the sidelines of the 21st annual meeting of the Internet Governance Forum (IGF 2026), held in Nairobi, Kenya, from December 14 to 18 under the theme “Governing the Internet in the Age of Intelligence: Our Shared Responsibility.”</p><p>The officials followed up on the earlier talks between Iran’s ICT minister and his Kenyan counterpart at the International Telecommunication Union (ITU) Plenipotentiary Conference (PP-26), which took place in Doha, Qatar, from November 9 to 27.</p></div>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Workforce &amp; Human Capital</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE95UEc2MHZpeTJKQ2wxT3Zac25jcnl5NGNOa2FaNFdLTTE0VS00VGNMcXdqeFN0ZFIydDBoaVFvdW9mNmtYRnBxellkRHBzYVNKcHFWUmMyX3FBMms?oc=5" target="_blank" rel="noopener">Ballet helps children in Kenya's Kibera slum build a future</a></h4>
+<p class="card-meta">BBC · 16 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE95UEc2MHZpeTJKQ2wxT3Zac25jcnl5NGNOa2FaNFdLTTE0VS00VGNMcXdqeFN0ZFIydDBoaVFvdW9mNmtYRnBxellkRHBzYVNKcHFWUmMyX3FBMms?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+</div>
+<div class="entity-block" id="Nigeria">
+<h3 class="entity-hed">Nigeria</h3>
+<div class="pillar-block">
+<div class="pillar-label">Macroeconomy</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.africanews.com/2026/12/18/nigeria-cuts-2026-budget-by-19-trillion-reducing-capital-expenditure/" target="_blank" rel="noopener">Nigeria cuts 2026 budget by $1.9 trillion, reducing capital expenditure</a></h4>
+<p class="card-meta">Africanews · 18 Dec 2026</p>
+<div class="excerpt"><p>Nigeria has trimmed its 2026 budget by more than 1.3 billion dollars, reducing total planned spending to just under $48 billion.</p><p>The revised budget cuts capital expenditure and boosts debt servicing, prioritising completing ongoing projects and meeting existing financial commitments.</p><p>The adjustment follows President Tinubu’s signing of the 2026 Appropriation Act, passed by the National Assembly.</p></div>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Governance</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9EWE13WHd4Wk1ocDY5dWdjbUladEdZWGVvZ2dnd0JybzUtSWtEU2dvYnZnMVI0cTZwUG5ZdVBxbUMtSlZFbTg3UVlnMjFvdWJLQWk3eHcwMmlubjdGLVHSAWNBVV95cUxNdnBYSjJTMHFtc0JhbnRhQjF4d2Z3VFpLUTU0TDNMTEMyZ2RhX2ZIV3E5SDlQdi1UeHMzNHNQVmVmMUVPUU8tamRPX2IwR1VIaTRWY0RJU0xyblNNOVI3NEpqMTA?oc=5" target="_blank" rel="noopener">Meet candidates for next Lagos state govnorship election 2027</a></h4>
+<p class="card-meta">BBC · 21 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9EWE13WHd4Wk1ocDY5dWdjbUladEdZWGVvZ2dnd0JybzUtSWtEU2dvYnZnMVI0cTZwUG5ZdVBxbUMtSlZFbTg3UVlnMjFvdWJLQWk3eHcwMmlubjdGLVHSAWNBVV95cUxNdnBYSjJTMHFtc0JhbnRhQjF4d2Z3VFpLUTU0TDNMTEMyZ2RhX2ZIV3E5SDlQdi1UeHMzNHNQVmVmMUVPUU8tamRPX2IwR1VIaTRWY0RJU0xyblNNOVI3NEpqMTA?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Workforce &amp; Human Capital</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.premiumtimesng.com/promoted/933844-sterling-bank-bridges-nigerias-education-financing-gap-in-new-edubanc-deal.html" target="_blank" rel="noopener">Sterling Bank bridges Nigeria’s education financing gap in new Edubanc deal</a></h4>
+<p class="card-meta">Premium Times Nigeria · 21 Dec 2026</p>
+<p class="read-link"><a href="https://www.premiumtimesng.com/promoted/933844-sterling-bank-bridges-nigerias-education-financing-gap-in-new-edubanc-deal.html" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+</div>
+<div class="entity-block" id="Rwanda">
+<h3 class="entity-hed">Rwanda</h3>
+<div class="pillar-block">
+<div class="pillar-label">Jobs &amp; Employment</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.thecitizen.co.tz/tanzania/oped/africa-must-invest-in-mineral-testing-to-unlock-shared-wealth-11256280" target="_blank" rel="noopener">Africa must invest in mineral testing to unlock shared wealth</a></h4>
+<p class="card-meta">The Citizen · 21 Dec 2026</p>
+<p class="read-link"><a href="https://www.thecitizen.co.tz/tanzania/oped/africa-must-invest-in-mineral-testing-to-unlock-shared-wealth-11256280" target="_blank" rel="noopener">Read article</a></p>
+</article>
+<article class="card">
+<div class="tags"><span class="tag" style="border-color:#1a3a5c;color:#1a3a5c">Youth</span></div><h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE1GUVJzcWh0NDU3ci1yM0tPQXlkSjRQQmdzMEdpZ0FCY25OYXZZM0xkdlNzdFFLOE5PRm9xVThPTXVRekRQM3BOd1pRd1Z5RzRDS1RpaE1ibnZSNHp3dkJVZE5VeVlWUQ?oc=5" target="_blank" rel="noopener">Youth | AfDB</a></h4>
+<p class="card-meta">African Development Bank Group · 18 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE1GUVJzcWh0NDU3ci1yM0tPQXlkSjRQQmdzMEdpZ0FCY25OYXZZM0xkdlNzdFFLOE5PRm9xVThPTXVRekRQM3BOd1pRd1Z5RzRDS1RpaE1ibnZSNHp3dkJVZE5VeVlWUQ?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Macroeconomy</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.bbc.com/news/articles/cqvg2jeklk7do" target="_blank" rel="noopener">DR Congo conflict: Paul Kagame blasts EU over sanctions on Rwanda minister</a></h4>
+<p class="card-meta">BBC · 16 Dec 2026</p>
+<div class="excerpt"><p>Rwanda's President Paul Kagame has accused the European Union of targeting his country, condemning sanctions imposed on newly appointed minister Alice Uwase.</p><p>Kagame was speaking at Uwase's swearing-in ceremony, days after the EU sanctioned her over allegations that she had profited from the conflict in neighbouring Democratic Republic of Congo.</p><p>The EU accused Rwanda of receiving minerals from areas of DR Congo controlled by the M23 armed rebel group, which is allegedly backed by Kigali. Rwanda denies supporting the rebels.</p></div>
+</article>
+</div>
+</div>
+<div class="entity-block" id="Senegal">
+<h3 class="entity-hed">Senegal</h3>
+<div class="pillar-block">
+<div class="pillar-label">Macroeconomy</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxOV1BDZVBwNXlmWThFSWNyajNZQmQ2a1FtVUx1TTMzWnJyWGtyU3JhUE9heWt2VTlGdGlpSXU1RFMwZUFZUi10dHp6RzQ5R3lCcTZsYUhCQkRGNkV4bkZqQUxsWElzdjRUY1JEQkhObFRzQm8wV2ItYVJ2VFNYUHhKUWFNZ29XYU5wS1NhV1dPRU9QakZXMVhKaWY0NEs?oc=5" target="_blank" rel="noopener">Senegal's president enacts 2027 budget by decree</a></h4>
+<p class="card-meta">Reuters · 14 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxOV1BDZVBwNXlmWThFSWNyajNZQmQ2a1FtVUx1TTMzWnJyWGtyU3JhUE9heWt2VTlGdGlpSXU1RFMwZUFZUi10dHp6RzQ5R3lCcTZsYUhCQkRGNkV4bkZqQUxsWElzdjRUY1JEQkhObFRzQm8wV2ItYVJ2VFNYUHhKUWFNZ29XYU5wS1NhV1dPRU9QakZXMVhKaWY0NEs?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNa3VUMDRWeThFTXMzT0xoZGxoZ2pkYk1ieXdwbEYwRnhaMW1STVgwRmc4ZE82a2V1YXE0bUxOSXUyQ2ZoQjFxY2pEOVFaVC1iaGtuVDBSSVgzUG1ldlFNQzRVb3h3XzR2ZV8yUjVfdUJSWDQ4VHFBQTR0ZnZnQlJ4TkJSU2p3X3RNMDVPQ2xrNG9wdTYwR0R2UkNaelhTc3p1b1hPcjNiRGRJX0hGSld3VnNKRDc?oc=5" target="_blank" rel="noopener">Senegal President Passes Budget by Decree, Clearing IMF Hurdle</a></h4>
+<p class="card-meta">Bloomberg.com · 15 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNa3VUMDRWeThFTXMzT0xoZGxoZ2pkYk1ieXdwbEYwRnhaMW1STVgwRmc4ZE82a2V1YXE0bUxOSXUyQ2ZoQjFxY2pEOVFaVC1iaGtuVDBSSVgzUG1ldlFNQzRVb3h3XzR2ZV8yUjVfdUJSWDQ4VHFBQTR0ZnZnQlJ4TkJSU2p3X3RNMDVPQ2xrNG9wdTYwR0R2UkNaelhTc3p1b1hPcjNiRGRJX0hGSld3VnNKRDc?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Governance</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQNHN2YnRhRzJacTY2RHVYT2J6MlJnaFZfQmw5ZG1WTGZBRDdsRk95ZE5QT1Z5V1VYS0loc19CVHJ5UWtkT3JzOWRHRkV1WDIxMmdXR0RuaE9iTklsbnVEQlU1M1hQWkNqcE9aeTU0QU04cUpOSFF5MUdFVW56cnBMUHB5MTFua0pOYmFWYmhnUldrQm9ZR0pfbEZWOEVSQ0F6QjdMbzEzTW92X2k4a3c?oc=5" target="_blank" rel="noopener">West African bloc Ecowas looks to renewed cooperation with Sahel states</a></h4>
+<p class="card-meta">RFI · 14 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQNHN2YnRhRzJacTY2RHVYT2J6MlJnaFZfQmw5ZG1WTGZBRDdsRk95ZE5QT1Z5V1VYS0loc19CVHJ5UWtkT3JzOWRHRkV1WDIxMmdXR0RuaE9iTklsbnVEQlU1M1hQWkNqcE9aeTU0QU04cUpOSFF5MUdFVW56cnBMUHB5MTFua0pOYmFWYmhnUldrQm9ZR0pfbEZWOEVSQ0F6QjdMbzEzTW92X2k4a3c?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+</div>
+<div class="entity-block" id="Uganda">
+<h3 class="entity-hed">Uganda</h3>
+<div class="pillar-block">
+<div class="pillar-label">Agrifood &amp; Climate</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNX28xYWV1Zldjbi1sY05BUmJ0UWlqajNZMEt1eGJabGQtOFlkTGptU0dEMjJXUnI0RmpaRkd4b3llS3pBdUticVhZVWh1ZzhqQ2ZtTGFkSXR3Nl9ucTVSS2t2aEVNN2trZXZ4LU1IZ0MtbTd1cXZFdWdyMG9nWF9kTUs0YW1sTlBwc0JMbDYyYlY3bi1iQTYzLUZ1ZjRxTmVPLU1xaC1OZy0?oc=5" target="_blank" rel="noopener">Blogs: Uganda's drought-flood cycle is not just a hazard; it</a></h4>
+<p class="card-meta">NewVision.co.ug · 17 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNX28xYWV1Zldjbi1sY05BUmJ0UWlqajNZMEt1eGJabGQtOFlkTGptU0dEMjJXUnI0RmpaRkd4b3llS3pBdUticVhZVWh1ZzhqQ2ZtTGFkSXR3Nl9ucTVSS2t2aEVNN2trZXZ4LU1IZ0MtbTd1cXZFdWdyMG9nWF9kTUs0YW1sTlBwc0JMbDYyYlY3bi1iQTYzLUZ1ZjRxTmVPLU1xaC1OZy0?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Country-Specific Context</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQLVc1VXFIMzVVNm5jdnpWRWZPT3YyLUxCMlJqU0ZCdzVITTU5aHhzYnJWUFdUb1lCZXctTXpkRDVWVXd1MVhRNjc3ZjhWYlNaRGFDVVJHazFNTXd3anF6eXE1THpnWTlOS0tscWpqVU9fRzBWdS1HeHV5Sk5pTGU1SElIcFc2SDhHOWIxNjVJU2xXSWtzSUpBcVN6aGozLThURHRGcExyMFAwZw?oc=5" target="_blank" rel="noopener">Tourism: Uganda quits anti-poaching pact over subscription w</a></h4>
+<p class="card-meta">NewVision.co.ug · 18 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQLVc1VXFIMzVVNm5jdnpWRWZPT3YyLUxCMlJqU0ZCdzVITTU5aHhzYnJWUFdUb1lCZXctTXpkRDVWVXd1MVhRNjc3ZjhWYlNaRGFDVVJHazFNTXd3anF6eXE1THpnWTlOS0tscWpqVU9fRzBWdS1HeHV5Sk5pTGU1SElIcFc2SDhHOWIxNjVJU2xXSWtzSUpBcVN6aGozLThURHRGcExyMFAwZw?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRThEdXFRLWJNY1pOVnQybjlkMWtzdl9EU2EwZk9uck1nZHBaekhoQTdMTWUxMGlCUEZoY1VQVkpVeV83WmpsLXZXYmpxZllTSzE1dWs2VHh2VGxTOEctbnhzaXNHSHdBRy1MU082b3lUYzg5VThyV2p5VlhiaENoYVFLTllrSms5QWM0TGN4dHRiYVViQzJiMWlDbnA2bllIajRqc05qVEgxUQ?oc=5" target="_blank" rel="noopener">Tourism: Uganda, Tanzania deepen conservation ties to boost</a></h4>
+<p class="card-meta">NewVision.co.ug · 19 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRThEdXFRLWJNY1pOVnQybjlkMWtzdl9EU2EwZk9uck1nZHBaekhoQTdMTWUxMGlCUEZoY1VQVkpVeV83WmpsLXZXYmpxZllTSzE1dWs2VHh2VGxTOEctbnhzaXNHSHdBRy1MU082b3lUYzg5VThyV2p5VlhiaENoYVFLTllrSms5QWM0TGN4dHRiYVViQzJiMWlDbnA2bllIajRqc05qVEgxUQ?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+</div>
+</section>
+
+    <section class="geo-section" id="waemu">
+<div class="section-rule"><span class="section-label">WAEMU</span></div>
+<div class="entity-block" id="Benin">
+<h3 class="entity-hed">Benin</h3>
+<div class="pillar-block">
+<div class="pillar-label">Jobs &amp; Employment</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://nigerianobservernews.com/2026/12/okpebholo-flags-off-construction-of-518-housing-units-in-benin/" target="_blank" rel="noopener">Okpebholo Flags Off Construction of 518 Housing Units in Benin</a></h4>
+<p class="card-meta">The Nigerian Observer · 17 Dec 2026</p>
+<div class="excerpt"><p>…. As Edo Govt provides 13.1 hectares for Renewed Hope City project</p><p>The Edo State Governor, Senator Monday Okpebholo, has flagged off the construction of 518 housing units under the Federal Government’s Renewed Hope Cities Programme at Emotan Garden, Upper Sakponba Road, Benin City.</p><p>The groundbreaking ceremony, held on Tuesday, December 15, 2026, was performed on behalf of the governor by the Chief of Staff, Hon. Yakubu Musa, JP.</p></div>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Macroeconomy</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://nigerianobservernews.com/2026/12/okpebholo-presents-n971bn-2027-budget-to-state-assembly/" target="_blank" rel="noopener">Okpebholo Presents N971bn 2027 Budget to State Assembly</a></h4>
+<p class="card-meta">The Nigerian Observer · 15 Dec 2026</p>
+<div class="excerpt"><p>Edo State Governor, Senator Monday Okpebholo, on Tuesday presented the 2027 appropriation bill of a proposed N971 billion budget to the State House of Assembly in Benin City. Titled “Budget of Consolidation and Impact”, he described it as the next phase of his administration’s work after two years in office.</p><p>Addressing the Speaker, lawmakers, traditional rulers, party leaders, civil society representatives and members of the press, at the hallowed chambers of assembly complex, the governor said the task ahead is to build on what he has achieved so far.</p><p>“We inherited enormous challenges, but we chose not to make excuses. We chose action. Through our SHINE Agenda, we took deliberate steps to restore public confidence, improve security, revive critical infrastructure, strengthen public institutions, and create opportunities for Edo people.”</p></div>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Governance</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5DSW9ORlZJTXc4QTkyQ3ZxRjl4bnEzZjhURUtHOWkxOEVTb3IzajhSREIzajQxWDNiNHVCYmJ1dXhHTUFybWNnVnlBVlZzb2MxZ1VJNEZQU1JKckZlT1HSAWNBVV95cUxNVXNnY1p3OG9sQUhmU2M3ZEFiUVhzYmwtU2tkdndjOTFXS3ZtWE9Kb1NKZlU1eFJwN2RUMG9YYkduMDhMY2xYU1BIR2QyTGJqMjJVclhjaEd0WlVodGcweWJoU0E?oc=5" target="_blank" rel="noopener">Ecowas National Biometric Identity card: All you need to know as Nigeria, Ghana and oda member countries adopt card</a></h4>
+<p class="card-meta">BBC · 17 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5DSW9ORlZJTXc4QTkyQ3ZxRjl4bnEzZjhURUtHOWkxOEVTb3IzajhSREIzajQxWDNiNHVCYmJ1dXhHTUFybWNnVnlBVlZzb2MxZ1VJNEZQU1JKckZlT1HSAWNBVV95cUxNVXNnY1p3OG9sQUhmU2M3ZEFiUVhzYmwtU2tkdndjOTFXS3ZtWE9Kb1NKZlU1eFJwN2RUMG9YYkduMDhMY2xYU1BIR2QyTGJqMjJVclhjaEd0WlVodGcweWJoU0E?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+</div>
+<div class="entity-block" id="Burkina_Faso">
+<h3 class="entity-hed">Burkina Faso</h3>
+<div class="pillar-block">
+<div class="pillar-label">Digital Economy</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.myjoyonline.com/mobilemoney-fintech-ltd-to-honour-fintech-partners-at-2026-stakeholder-awards/" target="_blank" rel="noopener">MobileMoney Fintech Ltd to honour fintech partners at 2026 stakeholder awards</a></h4>
+<p class="card-meta">MyJoyOnline · 16 Dec 2026</p>
+<p class="read-link"><a href="https://www.myjoyonline.com/mobilemoney-fintech-ltd-to-honour-fintech-partners-at-2026-stakeholder-awards/" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Governance</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFBRVU93UHNGN2lFV3djNUVDdE9ENTFWWV91Vm90TWFSeGVsLTlXOXAxY0JfUnJUZUNMNGdPQnFncjBQLUpMTU8tUmxCczR4dG5MZzN2ZjNjVnpkdVg0LVHSAWNBVV95cUxNRFZUUXJxSkstQW9KLUQ4QTRVT1dHcDI5eDhMUnJNTlRZZUdFTHRlWUZseE0wekpjOXFvdkN2a0xTTXFJNTQ2NW9BZkJtUmhrNGxGb3Yxdzg5ZkExVkZwalZyZ2M?oc=5" target="_blank" rel="noopener">Burkina Faso, Mali, Niger: US react to growing collaboration between Iran and Sahel States</a></h4>
+<p class="card-meta">BBC · 19 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFBRVU93UHNGN2lFV3djNUVDdE9ENTFWWV91Vm90TWFSeGVsLTlXOXAxY0JfUnJUZUNMNGdPQnFncjBQLUpMTU8tUmxCczR4dG5MZzN2ZjNjVnpkdVg0LVHSAWNBVV95cUxNRFZUUXJxSkstQW9KLUQ4QTRVT1dHcDI5eDhMUnJNTlRZZUdFTHRlWUZseE0wekpjOXFvdkN2a0xTTXFJNTQ2NW9BZkJtUmhrNGxGb3Yxdzg5ZkExVkZwalZyZ2M?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Workforce &amp; Human Capital</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.thechurchnews.com/living-faith/2026/12/20/water-efforts-in-africa-include-wateraid-milestone/" target="_blank" rel="noopener">‘Today God has visited us in a special way’: Water projects in Africa benefit schools, communities</a></h4>
+<p class="card-meta">Church News · 21 Dec 2026</p>
+<div class="excerpt"><p>Among the choices in the Light the World Giving Machine kiosks each Christmas season are clean water projects and donations to help people who do not have access to safe water.</p><p>And clean water has been a priority for a long time for The Church of Jesus Christ of Latter-day Saints in its global humanitarian efforts. For example, the “ Caring for Those in Need ” report listed 227 clean water, hygiene and sanitation projects in one year. These projects are done with charitable organizations and nonprofits that work on the ground around the world.</p><p>One of these organizations is WaterAid , and just this past year, the Church reached a milestone in its efforts with WaterAid by marking 1 million people reached through clean water, sanitation and hygiene programs.</p></div>
+</article>
+</div>
+</div>
+<div class="entity-block" id="Côte_d_Ivoire">
+<h3 class="entity-hed">Côte d'Ivoire</h3>
+<div class="pillar-block">
+<div class="pillar-label">Macroeconomy</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.theafricareport.com/439797/cart-before-the-horse-mcc-support-to-laggard-drc-raises-concerns/" target="_blank" rel="noopener">‘Cart before the horse’: MCC support to laggard DRC raises concerns</a></h4>
+<p class="card-meta">The Africa Report · 18 Dec 2026</p>
+<div class="excerpt"><p>Join the top leaders who read The Africa Report every day</p><p>The Donald Trump administration stretched its own standards to the limit by making the Democratic Republic of Congo (DRC) eligible for a performance-based grant programme, prompting concerns that US aid is being politicised to secure access to Africa’s minerals.</p></div>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Governance</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1fOFZoZlJrM1FXQ2lZNmtsbm5DMWVhTHh3MXhrWnJTdFk1WnVhUV8xcHQ1QkI2SjlCTGhha2VrTzVGTkpVbmJiUXJ4NFc1ZTExNUFBTXQ0NC1aTG9jQ2FGeTdHS19zZW16aklvblRST2jSAXBBVV95cUxPWjNlOEFEeXNhRzJwOUlHa1d6X09PamlGcjhZOW05ckVBQzdPX19jOHVRQ0RvNkN6UXVKdHVJUTE0TFFoYm1EVlRxN2hKQUp6dmVNdWFHa3RQRTZiMk1QVXU1a29IWTFGcFgxWThkd0t6?oc=5" target="_blank" rel="noopener">How AfD control of Saxony-Anhalt is increasing vulnerability of migrant communities across Germany</a></h4>
+<p class="card-meta">DW.com · 16 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1fOFZoZlJrM1FXQ2lZNmtsbm5DMWVhTHh3MXhrWnJTdFk1WnVhUV8xcHQ1QkI2SjlCTGhha2VrTzVGTkpVbmJiUXJ4NFc1ZTExNUFBTXQ0NC1aTG9jQ2FGeTdHS19zZW16aklvblRST2jSAXBBVV95cUxPWjNlOEFEeXNhRzJwOUlHa1d6X09PamlGcjhZOW05ckVBQzdPX19jOHVRQ0RvNkN6UXVKdHVJUTE0TFFoYm1EVlRxN2hKQUp6dmVNdWFHa3RQRTZiMk1QVXU1a29IWTFGcFgxWThkd0t6?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Agrifood &amp; Climate</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPaWRodlBxbzR0M1RfZ3BGNG1sVEVJRnlScWpZVkxKeXJNeGFKT3FpU0ZtSmNqZ2FTT05OZlVSeFdYVkRkcy13c21oQ2dzaTNCZXlOZFRLSVY1VzNyTzI4YmRucXotbFdrVkRfUFpLYTM5VFhhOHZPRXpqUnUxdnNFcFAxbE1EaDE2ZzZ1MF9sV3poUQ?oc=5" target="_blank" rel="noopener">Beyond borders: Advancing infrastructure and connectivity</a></h4>
+<p class="card-meta">BBC · 20 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPaWRodlBxbzR0M1RfZ3BGNG1sVEVJRnlScWpZVkxKeXJNeGFKT3FpU0ZtSmNqZ2FTT05OZlVSeFdYVkRkcy13c21oQ2dzaTNCZXlOZFRLSVY1VzNyTzI4YmRucXotbFdrVkRfUFpLYTM5VFhhOHZPRXpqUnUxdnNFcFAxbE1EaDE2ZzZ1MF9sV3poUQ?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+</div>
+<div class="entity-block" id="Guinea_Bissau">
+<h3 class="entity-hed">Guinea-Bissau</h3>
+<div class="pillar-block">
+<div class="pillar-label">Jobs &amp; Employment</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxQM3NEWXRkZGpYcXdxOEhEdktBaUN3bXQtcXZjSFJ3bkdMNGlhVVJ2cmxaUTQtZXVCQ3hpd25oUnJHZFpwUS1TQl9IbEw5eklGM2VMNDlfSlAwcjI5dWo5bFNveE4tWWxZQ0t0UTk3RUVoTXQtNTRjd2JaOXh4dHpHdGtSQ0J2QUlkV2YzckFORdIBjwFBVV95cUxOWmZfRm05a1YzMVBtUG5BR0tiU2MwbXdiTjRXTzhkQnc0TS15a2JOSU5wb2RwekZ2T2UyQXhUUlJGU21EcTNPdnNadEdjcEZweTRWbi05RjNwRENjT1FCblRqWVd0N1RLMVNLTEstcmhIWE53S0pPeFlVT3dmZHhycGlVR2RSRkJCNFZINTVoVQ?oc=5" target="_blank" rel="noopener">How can African retailers compete with Shein and Temu?</a></h4>
+<p class="card-meta">DW.com · 19 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxQM3NEWXRkZGpYcXdxOEhEdktBaUN3bXQtcXZjSFJ3bkdMNGlhVVJ2cmxaUTQtZXVCQ3hpd25oUnJHZFpwUS1TQl9IbEw5eklGM2VMNDlfSlAwcjI5dWo5bFNveE4tWWxZQ0t0UTk3RUVoTXQtNTRjd2JaOXh4dHpHdGtSQ0J2QUlkV2YzckFORdIBjwFBVV95cUxOWmZfRm05a1YzMVBtUG5BR0tiU2MwbXdiTjRXTzhkQnc0TS15a2JOSU5wb2RwekZ2T2UyQXhUUlJGU21EcTNPdnNadEdjcEZweTRWbi05RjNwRENjT1FCblRqWVd0N1RLMVNLTEstcmhIWE53S0pPeFlVT3dmZHhycGlVR2RSRkJCNFZINTVoVQ?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Governance</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5DSW9ORlZJTXc4QTkyQ3ZxRjl4bnEzZjhURUtHOWkxOEVTb3IzajhSREIzajQxWDNiNHVCYmJ1dXhHTUFybWNnVnlBVlZzb2MxZ1VJNEZQU1JKckZlT1HSAWNBVV95cUxNVXNnY1p3OG9sQUhmU2M3ZEFiUVhzYmwtU2tkdndjOTFXS3ZtWE9Kb1NKZlU1eFJwN2RUMG9YYkduMDhMY2xYU1BIR2QyTGJqMjJVclhjaEd0WlVodGcweWJoU0E?oc=5" target="_blank" rel="noopener">Ecowas National Biometric Identity card: All you need to know as Nigeria, Ghana and oda member countries adopt card</a></h4>
+<p class="card-meta">BBC · 17 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5DSW9ORlZJTXc4QTkyQ3ZxRjl4bnEzZjhURUtHOWkxOEVTb3IzajhSREIzajQxWDNiNHVCYmJ1dXhHTUFybWNnVnlBVlZzb2MxZ1VJNEZQU1JKckZlT1HSAWNBVV95cUxNVXNnY1p3OG9sQUhmU2M3ZEFiUVhzYmwtU2tkdndjOTFXS3ZtWE9Kb1NKZlU1eFJwN2RUMG9YYkduMDhMY2xYU1BIR2QyTGJqMjJVclhjaEd0WlVodGcweWJoU0E?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+<article class="card">
+<h4 class="card-hed"><a href="https://en.yenisafak.com/world/regional-leaders-consider-sanctions-in-guinea-bissau-2869745" target="_blank" rel="noopener">Regional leaders consider sanctions in Guinea-Bissau</a></h4>
+<p class="card-meta">Yeni Safak English · 19 Dec 2026</p>
+<div class="excerpt"><p>The Economic Community of West African States (ECOWAS), said Sunday they are considering sanctions against Guinea-Bissau's President for failure to implement the agreement to end the two-year political crisis.</p><p>ECOWAS negotiators led by president of the Commission, Marcel De Souza, said that President Jose Mario Vaz and his ruling powerful PAIGC have failed to implement anything that came out of talks brokered by President Alpha Conde of Guinea Conarkry in June this year.</p><p>Known in Bissau as the Conakry Accord, president Vaz has been asked, among other things, to appoint a concession candidate acceptable to him and his party as prime minister but Vaz appointed Umaro Cissoko Embalo who is outside of African Party for Independence of Guinea and Cape Verde.</p></div>
+</article>
+</div>
+</div>
+<div class="entity-block" id="Mali">
+<h3 class="entity-hed">Mali</h3>
+<div class="pillar-block">
+<div class="pillar-label">Jobs &amp; Employment</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.mining.com/web/mali-frees-18-hostages-as-militant-threat-grows-near-mining-belt/" target="_blank" rel="noopener">Mali frees 18 hostages as militant threat grows near mining belt</a></h4>
+<p class="card-meta">Mining.com · 17 Dec 2026</p>
+<div class="excerpt"><p>Islamist militants are attacking more mining operations in the region, abducting foreign workers and destroying infrastructure.</p><p>Flag of Mali on military uniform. Credit: Adobe Stock/Bumble Dee</p><p>Mali’s army has freed 18 Chinese nationals abducted from mines in the country’s southwest, where expanding militant activity is raising security risks to mining operations in the West African nation as well as in neighboring Guinea and Senegal.</p></div>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Digital Economy</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.ispreview.co.uk/index.php/2026/12/o2-uk-ends-mobile-data-roaming-for-pay-monthly-customers-in-mali-and-cuba.html" target="_blank" rel="noopener">O2 UK ends mobile data roaming for Pay Monthly customers in Mali and Cuba</a></h4>
+<p class="card-meta">ISPreview UK · 18 Dec 2026</p>
+<div class="excerpt"><p>Mobile operator O2 ( Virgin Media ) recently began informing Pay Monthly customers, specifically those travelling to Cuba and Mali, that they “ will only be able to use voice and text services ” as data (mobile broadband) roaming “ will not be available “.</p><p>The provider hasn’t provided a reason for the change, although agreements between international network operators do occasionally change and can sometimes be disrupted by wider events beyond their control. The change became active for O2 ’s customers at the start of December 2026, while partner operators say it become effective for their customers on 14th December 2026 (credits to Anne for the tip).</p><p>A brief statement on O2 ’s business international support page simply says: “ From 1st December 2026 customers travelling to Cuba and Mali will only be able to use voice and text services. Data roaming will not be available “.</p></div>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Governance</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFBRVU93UHNGN2lFV3djNUVDdE9ENTFWWV91Vm90TWFSeGVsLTlXOXAxY0JfUnJUZUNMNGdPQnFncjBQLUpMTU8tUmxCczR4dG5MZzN2ZjNjVnpkdVg0LVHSAWNBVV95cUxNRFZUUXJxSkstQW9KLUQ4QTRVT1dHcDI5eDhMUnJNTlRZZUdFTHRlWUZseE0wekpjOXFvdkN2a0xTTXFJNTQ2NW9BZkJtUmhrNGxGb3Yxdzg5ZkExVkZwalZyZ2M?oc=5" target="_blank" rel="noopener">Burkina Faso, Mali, Niger: US react to growing collaboration between Iran and Sahel States</a></h4>
+<p class="card-meta">BBC · 19 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFBRVU93UHNGN2lFV3djNUVDdE9ENTFWWV91Vm90TWFSeGVsLTlXOXAxY0JfUnJUZUNMNGdPQnFncjBQLUpMTU8tUmxCczR4dG5MZzN2ZjNjVnpkdVg0LVHSAWNBVV95cUxNRFZUUXJxSkstQW9KLUQ4QTRVT1dHcDI5eDhMUnJNTlRZZUdFTHRlWUZseE0wekpjOXFvdkN2a0xTTXFJNTQ2NW9BZkJtUmhrNGxGb3Yxdzg5ZkExVkZwalZyZ2M?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+</div>
+<div class="entity-block" id="Niger">
+<h3 class="entity-hed">Niger</h3>
+<div class="pillar-block">
+<div class="pillar-label">Governance</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxQRUxLMG5uMUFib1BrVXJnYXBEaDJKenRsTmZBbzh0ZlhFbjM1Ty1ZTWRzcFlOWWR4cjdyQVMxSWo1SFdnZG02NzVyZkdlaGV6WFk0Y3RMd0x3SWgxYVBxanp0cGFMZFBLcE1Tbmk2SWNMRUoxNUl2ZEM0QnpDdjAxS29aYmlvMTNNbmhEWEphR0F5dExqLV9DbtIBngFBVV95cUxPVWpHdjBkLXIzTmx2RzhQMHl5a3ZYdmItcy1INVZlbm9NcFVCNFk3b2FURXMyTUxpekRhMFBvQ1Bld2ZZT2VSQmxmVjktRE01SWVVY3RtdlNMQXppSUFQYkdPRUZ4UXV3Q3JPZkNvYlZ3cnZ4cGh5QUk3X2dWeFlUcjBmZld1Y3ZuaVpXZjhVbHBRYi00Q3hTR2RHbU5Odw?oc=5" target="_blank" rel="noopener">Niger: Lawyers urge EU, ECOWAS to demand Bazoum’s release</a></h4>
+<p class="card-meta">Africanews · 16 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxQRUxLMG5uMUFib1BrVXJnYXBEaDJKenRsTmZBbzh0ZlhFbjM1Ty1ZTWRzcFlOWWR4cjdyQVMxSWo1SFdnZG02NzVyZkdlaGV6WFk0Y3RMd0x3SWgxYVBxanp0cGFMZFBLcE1Tbmk2SWNMRUoxNUl2ZEM0QnpDdjAxS29aYmlvMTNNbmhEWEphR0F5dExqLV9DbtIBngFBVV95cUxPVWpHdjBkLXIzTmx2RzhQMHl5a3ZYdmItcy1INVZlbm9NcFVCNFk3b2FURXMyTUxpekRhMFBvQ1Bld2ZZT2VSQmxmVjktRE01SWVVY3RtdlNMQXppSUFQYkdPRUZ4UXV3Q3JPZkNvYlZ3cnZ4cGh5QUk3X2dWeFlUcjBmZld1Y3ZuaVpXZjhVbHBRYi00Q3hTR2RHbU5Odw?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Workforce &amp; Human Capital</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.aljazeera.com/news/2026/12/21/why-mahamid-arabs-are-fleeing-niger-for-nigeria" target="_blank" rel="noopener">Why Mahamid Arabs are fleeing Niger for Nigeria</a></h4>
+<p class="card-meta">Al Jazeera · 21 Dec 2026</p>
+<p class="read-link"><a href="https://www.aljazeera.com/news/2026/12/21/why-mahamid-arabs-are-fleeing-niger-for-nigeria" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Country-Specific Context</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.pulse.ng/story/expelled-niger-mahamid-arabs-warn-nigeria-2026121813473787277" target="_blank" rel="noopener">Residents worry as 4,784 Arabs arrive in Yobe after Niger expels them over links to armed groups</a></h4>
+<p class="card-meta">Pulse Nigeria · 14 Dec 2026</p>
+<div class="excerpt"><p>&quot;We plead with you to let us stay. Wallahi, if you chase us away, you will not know peace. Inshallah.&quot;
+
+Nigeria is about to meet a whole new genre of terrorism.
+https://t.co/VZiIEnVAsm</p><p>Update: 🇳🇪 Niger’s President, Abdourahamane Tchiani, reiterates that the expelled Mahamid Arabs have strong ties to terrorism.
+
+“We know what they did. We know their allies and we know their intentions to harm this country. They collect money and kill their own brothers, all we want in Niger is unity. This should bring everyone to their senses. May Allah expose them more.”</p></div>
+</article>
+</div>
+</div>
+<div class="entity-block" id="Togo">
+<h3 class="entity-hed">Togo</h3>
+<div class="pillar-block">
+<div class="pillar-label">Jobs &amp; Employment</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.togofirst.com/en/economic-governance/2112-21028-savanes-region-earmarks-cfaf-737-million-for-capital-projects-in-2027" target="_blank" rel="noopener">Savanes Region Earmarks CFAF 737 Million for Capital Projects in 2027</a></h4>
+<p class="card-meta">Togo First · 21 Dec 2026</p>
+<p class="read-link"><a href="https://www.togofirst.com/en/economic-governance/2112-21028-savanes-region-earmarks-cfaf-737-million-for-capital-projects-in-2027" target="_blank" rel="noopener">Read article</a></p>
+</article>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.ifc.org/en/stories/2026/togo-fashions-a-textile-hub" target="_blank" rel="noopener">Togo Fashions a Textile Hub</a></h4>
+<p class="card-meta">International Finance Corporation (IFC) · 8 Dec 2026</p>
+<p class="read-link"><a href="https://www.ifc.org/en/stories/2026/togo-fashions-a-textile-hub" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Digital Economy</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.telecompaper.com/togolese-fibre-broadband-subscriptions-slip-1-in-q3/" target="_blank" rel="noopener">Togolese fibre broadband subscriptions slip 1% in Q3</a></h4>
+<p class="card-meta">Telecompaper · 15 Dec 2026</p>
+<p class="read-link"><a href="https://www.telecompaper.com/togolese-fibre-broadband-subscriptions-slip-1-in-q3/" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+</div>
+</section>
+
+    <section class="geo-section" id="regional">
+<div class="section-rule"><span class="section-label">Regional</span></div>
+<div class="entity-block" id="WAEMU">
+<h3 class="entity-hed">WAEMU</h3>
+<div class="pillar-block">
+<div class="pillar-label">Jobs &amp; Employment</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQVFduNFpIRzh5eVhlWm14Um9YdTA3MlFOSTJGZ24wSW80RXN6RlcwZHZ2NEVHS2YzSjY5bVNzazIzbWJhVTZDSHh2UjdCMDhkNm1HeHRneXNXY0RaRlpYTTU5bDBvWjhpcF9ZQXQ2LVN5dlNtU3c4VlJ6dEZkUjl4eWY2MjF0YWV6OFdPemg2Vmw3dw?oc=5" target="_blank" rel="noopener">SIPEN 2026: WAEMU to start drafting a regional cybersecurity strategy in 2027</a></h4>
+<p class="card-meta">Socialnetlink · 21 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQVFduNFpIRzh5eVhlWm14Um9YdTA3MlFOSTJGZ24wSW80RXN6RlcwZHZ2NEVHS2YzSjY5bVNzazIzbWJhVTZDSHh2UjdCMDhkNm1HeHRneXNXY0RaRlpYTTU5bDBvWjhpcF9ZQXQ2LVN5dlNtU3c4VlJ6dEZkUjl4eWY2MjF0YWV6OFdPemg2Vmw3dw?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Macroeconomy</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.togofirst.com/en/economic-governance/1412-20957-togo-business-confidence-slips-to-100-1-below-waemu-average" target="_blank" rel="noopener">Togo Business Confidence Slips to 100.1, Below WAEMU Average</a></h4>
+<p class="card-meta">Togo First · 14 Dec 2026</p>
+<p class="read-link"><a href="https://www.togofirst.com/en/economic-governance/1412-20957-togo-business-confidence-slips-to-100-1-below-waemu-average" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Governance</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.ibanet.org/C%C3%B4te-d-Ivoire-tax-and-customs-developments-in-2026" target="_blank" rel="noopener">Côte d’Ivoire: tax and customs developments in 2026</a></h4>
+<p class="card-meta">International Bar Association | IBA · 15 Dec 2026</p>
+<div class="excerpt"><p>Aboubakar-Sidiki Diarrassouba CLKA Law Firm, Abidjan aboubakardiarrasouba@clkavocats.com</p><p>The Tax Annex to Finance Law number 2025-987 of 19 of December 2025 (the ‘2026 Tax Annex’), in force since 5 January 2026, and other instruments have reshaped the Ivorian tax framework. In regard to international direct taxation, the 2026 Tax Annex introduces a profit tax on foreign digital platforms, aligns the domestic arm’s length rules with the Economic Community of West African States’ (ECOWAS) rules, creates advance pricing agreements (APAs), mandates an annual beneficial ownership filing and extends the treaty network to Qatar. In terms of international trade, the fourth phase of the European Union’s Economic Partnership Agreement (EPA) exempts more EU-origin goods from customs duty and the ratified African Continental Free Trade Area (AfCFTA) concession phase it out over ten years on non-sensitive goods. The references made within this article are to the General Tax Code ( Code général des impôts or CGI), the Tax Procedures Book ( Livre des procédures fiscales or LPF) and the administrative Doctrine of the Directorate General of Taxes ( Direction Générale des Impôts or DGI). Amounts are in CFA francs (FCFA), pegged at 655.957 per euro.</p><p>The 2022 Tax Annex (Article 7) made platforms without professional premises in Côte d’Ivoire liable to 18 per cent value-added tax (VAT), based on a simplified remote registration procedure, which creates no permanent establishment (PE). [1] Their profits were subject to a 20 per cent withholding tax, provided by Article 92 of the CGI, subject to any applicable tax treaties.</p></div>
+</article>
+</div>
+</div>
+<div class="entity-block" id="Africa">
+<h3 class="entity-hed">Africa</h3>
+<div class="pillar-block">
+<div class="pillar-label">Jobs &amp; Employment</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPWUpET2VZSkJDdmtfUi0xT0hkRnJjZUhFWUF6RWZITGdHNTdJLUZlRjQ2YlFsdFFqV3h0ckdiNTRrVUhZWVdkMkpmanlDMEczSDVKWmo0b3dwaXlkanFKcEpOcnRRbURMTXc4RGl5cm5NWjV5S1lnRkVCNWpPVGpqX0pvTm02Z2tTOGZ3aFphaWM2MUlMNlRyX2ZmcmRtbmxpTVpESl9n?oc=5" target="_blank" rel="noopener">Job creation in Africa: AfDB and ILO seek to maximise the employment impact of investments</a></h4>
+<p class="card-meta">African Development Bank Group · 19 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPWUpET2VZSkJDdmtfUi0xT0hkRnJjZUhFWUF6RWZITGdHNTdJLUZlRjQ2YlFsdFFqV3h0ckdiNTRrVUhZWVdkMkpmanlDMEczSDVKWmo0b3dwaXlkanFKcEpOcnRRbURMTXc4RGl5cm5NWjV5S1lnRkVCNWpPVGpqX0pvTm02Z2tTOGZ3aFphaWM2MUlMNlRyX2ZmcmRtbmxpTVpESl9n?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+</div>
+<div class="pillar-block">
+<div class="pillar-label">Agrifood &amp; Climate</div>
+<article class="card">
+<h4 class="card-hed"><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxPd1lsZkc2elVhZ0NXUHM2XzhzU2RkUDBnS3ItZk5qY2tPeTdUYnNjUkIzT3dQcmZyZFlPSlk5ZUZRc1JUZ1RNT0tvWWlzS1VCOTI5VmdtMjlRYTgyNkdFQ2RkNnkyUFYzd3BRU3FLTm9sZl9iZVgtZ21nWGNDTzhva09oRU42Q3NwRDNWcHdSVDhiME9ZcjFxOE9Ra2xNRnNoVFFEdWxfX1ZtYWxWYjUzM2ZiNjZ6WXNac01vb0YtUlAyYjVnUkE?oc=5" target="_blank" rel="noopener">Conflict to Climate Change for Africa’s Most Vulnerable</a></h4>
+<p class="card-meta">Bloomberg.com · 19 Dec 2026</p>
+<p class="read-link"><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxPd1lsZkc2elVhZ0NXUHM2XzhzU2RkUDBnS3ItZk5qY2tPeTdUYnNjUkIzT3dQcmZyZFlPSlk5ZUZRc1JUZ1RNT0tvWWlzS1VCOTI5VmdtMjlRYTgyNkdFQ2RkNnkyUFYzd3BRU3FLTm9sZl9iZVgtZ21nWGNDTzhva09oRU42Q3NwRDNWcHdSVDhiME9ZcjFxOE9Ra2xNRnNoVFFEdWxfX1ZtYWxWYjUzM2ZiNjZ6WXNac01vb0YtUlAyYjVnUkE?oc=5" target="_blank" rel="noopener">Read article</a></p>
+</article>
+<article class="card">
+<h4 class="card-hed"><a href="https://www.bbc.com/news/articles/ck053336011zo" target="_blank" rel="noopener">Tanzania floods: Eight people die as heavy rain hits Dar es Salaam</a></h4>
+<p class="card-meta">BBC · 18 Dec 2026</p>
+<div class="excerpt"><p>Eight people have died after days of heavy rainfall and flooding this week in parts of Tanzania, authorities say.</p><p>The floods affected several parts of the country's main city Dar es Salaam as well as the neighbouring Coast Region and disrupted transport and business activities.</p><p>Dar es Salaam Regional Commissioner Albert Chalamila reported five deaths in a statement on Wednesday, while police confirmed three more on Friday.</p></div>
+</article>
+</div>
+</div>
+</section>
+
+  </main>
+
+</div>
+
+<!-- Footer with scraping disclaimer and tag legend -->
+<footer class="footer">
+  <strong>Weekly News Roundup: Africa Youth Employment &amp; Macrotrends</strong><br>
+  Monday 21 December 2026 &nbsp;·&nbsp; Mon, 21 Dec 2026 07:00 UTC<br>
+  Articles sourced from Google News RSS · Top 3 per country ranked by estimated reach<br>
+  Excerpts reproduced verbatim from publisher pages where accessible<br><br>
+  This roundup is produced automatically through a news scraper. Kindly click each article
+  title to read the full piece on the original publisher's site. Content has not been
+  editorially reviewed.<br><br>
+  Tags applied where terms appear in article titles or extracted text:
+  <strong>Youth · Women · Disabilities · Refugees · World Data Lab</strong>
+</footer>
+
+</body>
+</html>
